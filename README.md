@@ -15,28 +15,41 @@ Codex 的日志数据库 `~/.codex/logs_2.sqlite` 使用 WAL 模式运行，TRAC
 | `patch_codex_logs.sh` | Linux/macOS 补丁脚本（自动停止 Codex → 备份 → 修补 → 替换） |
 | `patch_codex_logs.bat` | Windows 补丁脚本（同上） |
 | `verify_codex_logs.py` | 验证脚本（只读打开，等待 15s 确认 MAX(id) 不增长） |
+| `codex_logs_trigger_patch_v3.zip` | 预打包压缩包（含上述所有文件） |
 | `README.md` | 本说明文件 |
 
 ## 使用方法
 
-### Linux / macOS
+### 1. 克隆仓库
 
 ```bash
-# 打补丁（会自动备份原库为 logs_2.sqlite.bak）
-~/Downloads/patch_codex_logs.sh
-
-# 重启 Codex 后验证
-python3 ~/Downloads/verify_codex_logs.py
+git clone https://github.com/yangtzech/codex-logs-trigger-patch.git
+cd codex-logs-trigger-patch
 ```
 
-### Windows
+### 2. 打补丁
+
+**Linux / macOS：**
+
+```bash
+chmod +x patch_codex_logs.sh
+./patch_codex_logs.sh
+```
+
+**Windows：**
+
+双击运行 `patch_codex_logs.bat`，或在终端执行：
 
 ```cmd
-REM 双击运行 patch_codex_logs.bat，或在终端执行：
-%USERPROFILE%\Downloads\patch_codex_logs.bat
+patch_codex_logs.bat
+```
 
-REM 重启 Codex 后验证
-python %USERPROFILE%\Downloads\verify_codex_logs.py
+脚本会自动备份原库为 `logs_2.sqlite.bak`。
+
+### 3. 重启 Codex 后验证
+
+```bash
+python3 verify_codex_logs.py
 ```
 
 ### 验证输出示例
